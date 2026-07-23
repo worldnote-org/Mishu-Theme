@@ -1,8 +1,8 @@
 {
   "name": "mishu-theme",
   "displayName": "Mishu Theme",
-  "description": "A calm, low-contrast dark theme designed for eye comfort during long coding sessions. Features semantic syntax highlighting and harmonious colors.",
-  "version": "1.0.1",
+  "description": "A calm, low-contrast dark theme designed for eye comfort. 9 unique variants with distinct syntax palettes, customizable accent colors, and working UI settings.",
+  "version": "2.0.0",
   "publisher": "codewithmishu",
   "author": {
     "name": "CodeWithMishu"
@@ -26,23 +26,21 @@
     "calm",
     "minimal",
     "developer experience",
-    "material",
-    "icons"
+    "icons",
+    "oled",
+    "material"
   ],
   "categories": [
     "Themes"
   ],
   "galleryBanner": {
-    "color": "#1a1d23",
+    "color": "#1c1e24",
     "theme": "dark"
   },
-  "icon": "images/icon.jpg",
+  "icon": "images/icon.png",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.93.0"
   },
-  "activationEvents": [
-    "onStartupFinished"
-  ],
   "contributes": {
     "commands": [
       {
@@ -65,6 +63,21 @@
       {
         "command": "mishu-theme.changeAccent",
         "title": "Mishu: Change Accent Color",
+        "category": "Mishu Theme"
+      },
+      {
+        "command": "mishu-theme.toggleContrastedTabs",
+        "title": "Mishu: Toggle Contrasted Tabs",
+        "category": "Mishu Theme"
+      },
+      {
+        "command": "mishu-theme.toggleHideShadows",
+        "title": "Mishu: Toggle Hide Shadows",
+        "category": "Mishu Theme"
+      },
+      {
+        "command": "mishu-theme.toggleShowBorders",
+        "title": "Mishu: Toggle Show Borders",
         "category": "Mishu Theme"
       },
       {
@@ -130,120 +143,118 @@
           "default": "teal",
           "enum": ["teal", "cyan", "blue", "purple", "pink", "red", "orange", "yellow", "green", "lime"],
           "enumDescriptions": [
-            "Teal (#80CBC4) - Default Material accent",
-            "Cyan (#89DDFF) - Bright cyan accent",
-            "Blue (#82AAFF) - Calm blue accent",
-            "Purple (#C792EA) - Soft purple accent",
-            "Pink (#FF9CAC) - Warm pink accent",
-            "Red (#FF5370) - Bold red accent",
-            "Orange (#F78C6C) - Warm orange accent",
-            "Yellow (#FFCB6B) - Bright yellow accent",
-            "Green (#C3E88D) - Fresh green accent",
-            "Lime (#A5D6A7) - Soft lime accent"
+            "Teal - Cool blue-teal accent",
+            "Cyan - Bright cyan accent",
+            "Blue - Calm ocean blue accent",
+            "Purple - Soft lavender accent",
+            "Pink - Warm rose accent",
+            "Red - Bold crimson accent",
+            "Orange - Warm coral accent",
+            "Yellow - Soft gold accent",
+            "Green - Fresh mint accent",
+            "Lime - Soft sage accent"
           ],
-          "description": "Choose the accent color for UI highlights, buttons, and selections"
+          "description": "Accent color for UI highlights, buttons, selections, and cursor"
         },
-        "mishuTheme.boldKeywords": {
+        "mishuTheme.contrastedTabs": {
           "type": "boolean",
-          "default": true,
-          "description": "Use bold font weight for keywords (if, else, return, etc.)"
+          "default": false,
+          "description": "Make active and inactive tabs more visually distinct"
         },
-        "mishuTheme.italicComments": {
+        "mishuTheme.hideShadows": {
           "type": "boolean",
-          "default": true,
-          "description": "Use italic font style for comments"
+          "default": false,
+          "description": "Remove shadows from widgets and scrollbars for a flatter look"
+        },
+        "mishuTheme.showBorders": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show borders between sidebar, activity bar, status bar, and editor groups"
         },
         "mishuTheme.compactMode": {
           "type": "boolean",
           "default": false,
-          "description": "Enable compact UI mode with reduced spacing"
+          "description": "Reduce spacing in file explorer and lists"
+        },
+        "mishuTheme.boldKeywords": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use bold font weight for keywords (requires reload)"
+        },
+        "mishuTheme.italicComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use italic font style for comments (requires reload)"
         },
         "mishuTheme.highContrast": {
           "type": "boolean",
           "default": false,
-          "description": "Increase contrast for better visibility (accessibility)"
-        },
-        "mishuTheme.cursorStyle": {
-          "type": "string",
-          "default": "line",
-          "enum": ["line", "block", "underline"],
-          "description": "Cursor style in the editor"
-        },
-        "mishuTheme.statusBarStyle": {
-          "type": "string",
-          "default": "default",
-          "enum": ["default", "minimal", "colorful"],
-          "enumDescriptions": [
-            "Default status bar appearance",
-            "Minimal with reduced background",
-            "Colorful with accent highlights"
-          ],
-          "description": "Status bar appearance style"
-        },
-        "mishuTheme.sidebarContrast": {
-          "type": "boolean",
-          "default": true,
-          "description": "Use slightly different background for sidebar"
-        },
-        "mishuTheme.bracketPairGuides": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show colorized bracket pair guides"
+          "description": "Increase foreground contrast for better visibility (requires reload)"
         }
       }
     },
     "themes": [
       {
-        "label": "Mishu Teal",
+        "label": "Mishu Dusk",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-teal.json"
+        "path": "./themes/mishu-dusk.json"
       },
       {
-        "label": "Mishu Ocean",
+        "label": "Mishu Frost",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-ocean.json"
+        "path": "./themes/mishu-frost.json"
       },
       {
-        "label": "Mishu Carbon",
+        "label": "Mishu Abyss",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-carbon.json"
+        "path": "./themes/mishu-abyss.json"
       },
       {
-        "label": "Mishu Palenight",
+        "label": "Mishu Slate",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-palenight.json"
+        "path": "./themes/mishu-slate.json"
       },
       {
-        "label": "Mishu Graphene",
+        "label": "Mishu Aura",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-graphene.json"
+        "path": "./themes/mishu-aura.json"
       },
       {
-        "label": "Mishu Deepforest",
+        "label": "Mishu Ash",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-deepforest.json"
+        "path": "./themes/mishu-ash.json"
       },
       {
-        "label": "Mishu Dark",
+        "label": "Mishu Grove",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-dark.json"
+        "path": "./themes/mishu-grove.json"
       },
       {
-        "label": "Mishu Dark Soft",
+        "label": "Mishu Mist",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-dark-soft.json"
+        "path": "./themes/mishu-mist.json"
       },
       {
-        "label": "Mishu Midnight",
+        "label": "Mishu Obsidian",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-midnight.json"
+        "path": "./themes/mishu-obsidian.json"
       }
     ],
     "iconThemes": [
       {
-        "id": "mishu-icons-teal",
-        "label": "Mishu Icons Teal",
+        "id": "mishu-icons",
+        "label": "Mishu Icons",
         "path": "./icons/file-icons/mishu-icons.json"
+      },
+      {
+        "id": "mishu-icons-outlined",
+        "label": "Mishu Icons Outlined",
+        "path": "./icons/file-icons/mishu-icons-outlined.json"
+      },
+      {
+        "id": "mishu-icons-gradient",
+        "label": "Mishu Icons Gradient",
+        "path": "./icons/file-icons/mishu-icons-gradient.json"
       }
     ]
   },
@@ -257,7 +268,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "@types/vscode": "^1.74.0",
+    "@types/vscode": "^1.93.0",
     "typescript": "^5.0.0"
   }
 }
