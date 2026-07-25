@@ -4,7 +4,7 @@ interface QuickPickItemWithId extends vscode.QuickPickItem {
     id: string;
 }
 
-const ACCENT_COLORS: { [key: string]: { name: string; color: string } } = {
+const ACCENT_COLORS: Record<string, { name: string; color: string }> = {
     teal: { name: 'Teal', color: '#7cc8e8' },
     cyan: { name: 'Cyan', color: '#7cd4d4' },
     blue: { name: 'Blue', color: '#7cb8e0' },
@@ -26,7 +26,8 @@ const THEME_VARIANTS = [
     { label: '$(color-mode) Mishu Ash', description: 'Pure neutral gray', id: 'Mishu Ash' },
     { label: '$(color-mode) Mishu Grove', description: 'Forest green, natural', id: 'Mishu Grove' },
     { label: '$(color-mode) Mishu Mist', description: 'Soft low-contrast, gentle', id: 'Mishu Mist' },
-    { label: '$(color-mode) Mishu Obsidian', description: 'Near-black OLED, immersive', id: 'Mishu Obsidian' }
+    { label: '$(color-mode) Mishu Obsidian', description: 'Near-black OLED, immersive', id: 'Mishu Obsidian' },
+    { label: '$(color-mode) Mishu Light', description: 'Warm off-white, eye-friendly', id: 'Mishu Light' }
 ];
 
 const ICON_THEMES = [
@@ -35,7 +36,7 @@ const ICON_THEMES = [
     { label: '$(file-media) Mishu Icons Gradient', description: 'Gradient file icons', id: 'mishu-icons-gradient' }
 ];
 
-const OLD_TO_NEW_THEME_MAP: { [key: string]: string } = {
+const OLD_TO_NEW_THEME_MAP: Record<string, string> = {
     'Mishu Teal': 'Mishu Frost',
     'Mishu Ocean': 'Mishu Abyss',
     'Mishu Carbon': 'Mishu Slate',
@@ -47,11 +48,11 @@ const OLD_TO_NEW_THEME_MAP: { [key: string]: string } = {
     'Mishu Midnight': 'Mishu Obsidian'
 };
 
-const OLD_TO_NEW_ICON_MAP: { [key: string]: string } = {
+const OLD_TO_NEW_ICON_MAP: Record<string, string> = {
     'mishu-icons-teal': 'mishu-icons'
 };
 
-const THEME_BACKGROUNDS: { [key: string]: { editor: string; sidebar: string; widget: string; activityBar: string; statusBar: string } } = {
+const THEME_BACKGROUNDS: Record<string, { editor: string; sidebar: string; widget: string; activityBar: string; statusBar: string }> = {
     'Mishu Dusk':       { editor: '#1c1e24', sidebar: '#16181e', widget: '#1e2028', activityBar: '#12141a', statusBar: '#12141a' },
     'Mishu Frost':      { editor: '#1a2332', sidebar: '#141c28', widget: '#1e2636', activityBar: '#101820', statusBar: '#101820' },
     'Mishu Abyss':      { editor: '#0c1018', sidebar: '#080c14', widget: '#10141c', activityBar: '#060a10', statusBar: '#060a10' },
@@ -60,25 +61,66 @@ const THEME_BACKGROUNDS: { [key: string]: { editor: string; sidebar: string; wid
     'Mishu Ash':        { editor: '#1e1e1e', sidebar: '#181818', widget: '#222222', activityBar: '#141414', statusBar: '#141414' },
     'Mishu Grove':      { editor: '#141e18', sidebar: '#101a14', widget: '#18221c', activityBar: '#0c1610', statusBar: '#0c1610' },
     'Mishu Mist':       { editor: '#202228', sidebar: '#1a1c22', widget: '#24262c', activityBar: '#16181e', statusBar: '#16181e' },
-    'Mishu Obsidian':   { editor: '#0a0a0e', sidebar: '#08080c', widget: '#0e0e12', activityBar: '#06060a', statusBar: '#06060a' }
+    'Mishu Obsidian':   { editor: '#0a0a0e', sidebar: '#08080c', widget: '#0e0e12', activityBar: '#06060a', statusBar: '#06060a' },
+    'Mishu Light':      { editor: '#f5f1e8', sidebar: '#f0ece4', widget: '#faf8f2', activityBar: '#e8e4dc', statusBar: '#e8e4dc' }
 };
+
+const BORDER_COLOR = '#ffffff15';
+const TRANSPARENT = '#00000000';
+const DEFAULT_LIST_INDENT = 8;
+const COMPACT_LIST_INDENT = 4;
+
+const ACCENT_COLOR_KEYS = [
+    'activityBar.activeBorder', 'activityBar.activeFocusBorder', 'activityBarBadge.background',
+    'badge.background', 'breadcrumb.focusForeground', 'button.background', 'button.hoverBackground',
+    'checkbox.background', 'editorCursor.foreground', 'editor.findMatchBackground',
+    'editor.findMatchBorder', 'editor.findMatchHighlightBackground', 'editor.findMatchHighlightBorder',
+    'editorSuggestWidget.selectedBackground', 'editorWidget.focusBorder',
+    'extensionButton.prominentBackground', 'focusBorder', 'input.activeBorder',
+    'inputOption.activeBorder', 'list.activeSelectionBackground', 'list.highlightForeground',
+    'menu.selectionBackground', 'minimap.findMatchHighlight', 'notificationLink.foreground',
+    'panel.activeBorder', 'panelTitle.activeBorder', 'peekView.border',
+    'peekViewEditor.matchHighlightBackground', 'progressBar.background',
+    'scrollbarSlider.activeBackground', 'settings.modifiedItemIndicator',
+    'sideBar.activeSelectionBackground', 'sideBar.activeSelectionForeground',
+    'sideBarSectionHeader.border', 'statusBarItem.remoteBackground',
+    'statusBarItem.remoteForeground', 'tab.activeBorderTop', 'tab.activeModifiedBorder',
+    'textLink.activeForeground', 'textLink.foreground', 'widget.border'
+];
+
+const CONTRASTED_TABS_KEYS = ['tab.activeBackground', 'tab.inactiveBackground', 'tab.activeBorder'];
+const HIDE_SHADOWS_KEYS = ['widget.shadow', 'scrollbar.shadow', 'editorStickyScroll.shadow'];
+const SHOW_BORDERS_KEYS = ['sideBar.border', 'activityBar.border', 'statusBar.border', 'editorGroup.border', 'panel.border'];
+
+function hexWithAlpha(hex: string, alpha: string): string {
+    return `${hex}${alpha}`;
+}
 
 function getCurrentThemeName(): string {
     return vscode.workspace.getConfiguration('workbench').get<string>('colorTheme', 'Mishu Dusk');
 }
 
-function getThemeColors(): { editor: string; sidebar: string; widget: string; activityBar: string; statusBar: string } {
+function getThemeColors() {
     const name = getCurrentThemeName();
     return THEME_BACKGROUNDS[name] || THEME_BACKGROUNDS['Mishu Dusk'];
 }
 
-function hexToRgba(hex: string, alpha: string): string {
-    return `${hex}${alpha}`;
+async function safeUpdate(section: string, key: string, value: unknown, target = vscode.ConfigurationTarget.Global): Promise<void> {
+    try {
+        await vscode.workspace.getConfiguration(section).update(key, value, target);
+    } catch (e) {
+        // eslint-disable-next-line no-console
+        console.error(`Failed to update ${section}.${key}:`, e);
+    }
+}
+
+function getCurrentColorCustomizations(): Record<string, string> {
+    return vscode.workspace.getConfiguration('workbench').get<Record<string, string>>('colorCustomizations') || {};
 }
 
 export function activate(context: vscode.ExtensionContext) {
-    migrateOldSettings();
-    applyAllSettings();
+    migrateOldSettings().catch(/* eslint-disable-line no-console */ console.error);
+    applyAllSettings().catch(/* eslint-disable-line no-console */ console.error);
 
     let originalTheme: string | undefined;
     let originalIconTheme: string | undefined;
@@ -86,7 +128,7 @@ export function activate(context: vscode.ExtensionContext) {
     const switchThemeCmd = vscode.commands.registerCommand('mishu-theme.switchTheme', async () => {
         originalTheme = vscode.workspace.getConfiguration('workbench').get<string>('colorTheme');
 
-        const quickPick = vscode.window.createQuickPick();
+        const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = THEME_VARIANTS;
         quickPick.placeholder = 'Select a Mishu Theme variant (arrow keys to preview)';
         quickPick.title = 'Mishu Theme: Switch Theme';
@@ -94,19 +136,14 @@ export function activate(context: vscode.ExtensionContext) {
 
         quickPick.onDidChangeActive(async (items) => {
             if (items[0]) {
-                const theme = (items[0] as QuickPickItemWithId).id;
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'colorTheme', theme, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'colorTheme', items[0].id);
             }
         });
 
         quickPick.onDidAccept(async () => {
-            const selected = quickPick.selectedItems[0] as QuickPickItemWithId | undefined;
+            const selected = quickPick.selectedItems[0];
             if (selected) {
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'colorTheme', selected.id, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'colorTheme', selected.id);
                 vscode.window.showInformationMessage(`Switched to ${selected.id}`);
             }
             quickPick.hide();
@@ -114,9 +151,7 @@ export function activate(context: vscode.ExtensionContext) {
 
         quickPick.onDidHide(async () => {
             if (!quickPick.selectedItems.length && originalTheme) {
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'colorTheme', originalTheme, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'colorTheme', originalTheme);
             }
             quickPick.dispose();
         });
@@ -124,7 +159,7 @@ export function activate(context: vscode.ExtensionContext) {
         quickPick.show();
     });
 
-    const setColorThemeCmd = vscode.commands.registerCommand('mishu-theme.setColorTheme', async () => {
+    const setColorThemeCmd = vscode.commands.registerCommand('mishu-theme.setColorTheme', () => {
         vscode.commands.executeCommand('mishu-theme.switchTheme');
     });
 
@@ -135,23 +170,21 @@ export function activate(context: vscode.ExtensionContext) {
             id: key
         }));
 
-        const quickPick = vscode.window.createQuickPick();
+        const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = items;
         quickPick.placeholder = 'Select an accent color (arrow keys to preview)';
         quickPick.title = 'Mishu Theme: Change Accent Color';
 
         quickPick.onDidChangeActive(async (activeItems) => {
             if (activeItems[0]) {
-                await applyAccentColor((activeItems[0] as QuickPickItemWithId).id);
+                await applyAccentColor(activeItems[0].id);
             }
         });
 
         quickPick.onDidAccept(async () => {
-            const selected = quickPick.selectedItems[0] as QuickPickItemWithId | undefined;
+            const selected = quickPick.selectedItems[0];
             if (selected) {
-                await vscode.workspace.getConfiguration('mishuTheme').update(
-                    'accentColor', selected.id, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('mishuTheme', 'accentColor', selected.id);
                 await applyAccentColor(selected.id);
                 vscode.window.showInformationMessage(`Accent color changed to ${ACCENT_COLORS[selected.id].name}`);
             }
@@ -165,25 +198,21 @@ export function activate(context: vscode.ExtensionContext) {
     const setFileIconThemeCmd = vscode.commands.registerCommand('mishu-theme.setFileIconTheme', async () => {
         originalIconTheme = vscode.workspace.getConfiguration('workbench').get<string>('iconTheme');
 
-        const quickPick = vscode.window.createQuickPick();
+        const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = ICON_THEMES;
         quickPick.placeholder = 'Select a file icon theme (arrow keys to preview)';
         quickPick.title = 'Mishu Theme: Set File Icon Theme';
 
         quickPick.onDidChangeActive(async (items) => {
             if (items[0]) {
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'iconTheme', (items[0] as QuickPickItemWithId).id, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'iconTheme', items[0].id);
             }
         });
 
         quickPick.onDidAccept(async () => {
-            const selected = quickPick.selectedItems[0] as QuickPickItemWithId | undefined;
+            const selected = quickPick.selectedItems[0];
             if (selected) {
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'iconTheme', selected.id, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'iconTheme', selected.id);
                 vscode.window.showInformationMessage(`File icons set to ${selected.description}`);
             }
             quickPick.hide();
@@ -191,9 +220,7 @@ export function activate(context: vscode.ExtensionContext) {
 
         quickPick.onDidHide(async () => {
             if (!quickPick.selectedItems.length && originalIconTheme !== undefined) {
-                await vscode.workspace.getConfiguration('workbench').update(
-                    'iconTheme', originalIconTheme, vscode.ConfigurationTarget.Global
-                );
+                await safeUpdate('workbench', 'iconTheme', originalIconTheme);
             }
             quickPick.dispose();
         });
@@ -202,60 +229,64 @@ export function activate(context: vscode.ExtensionContext) {
     });
 
     const toggleContrastedTabsCmd = vscode.commands.registerCommand('mishu-theme.toggleContrastedTabs', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('contrastedTabs', false);
-        await config.update('contrastedTabs', !current, vscode.ConfigurationTarget.Global);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('contrastedTabs', false);
+        await safeUpdate('mishuTheme', 'contrastedTabs', !current);
         await applyContrastedTabs(!current);
         vscode.window.showInformationMessage(`Contrasted tabs ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleHideShadowsCmd = vscode.commands.registerCommand('mishu-theme.toggleHideShadows', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('hideShadows', false);
-        await config.update('hideShadows', !current, vscode.ConfigurationTarget.Global);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('hideShadows', false);
+        await safeUpdate('mishuTheme', 'hideShadows', !current);
         await applyHideShadows(!current);
         vscode.window.showInformationMessage(`Hide shadows ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleShowBordersCmd = vscode.commands.registerCommand('mishu-theme.toggleShowBorders', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('showBorders', false);
-        await config.update('showBorders', !current, vscode.ConfigurationTarget.Global);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('showBorders', false);
+        await safeUpdate('mishuTheme', 'showBorders', !current);
         await applyShowBorders(!current);
         vscode.window.showInformationMessage(`Show borders ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleCompactCmd = vscode.commands.registerCommand('mishu-theme.toggleCompact', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('compactMode', false);
-        await config.update('compactMode', !current, vscode.ConfigurationTarget.Global);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('compactMode', false);
+        await safeUpdate('mishuTheme', 'compactMode', !current);
         await applyCompactMode(!current);
         vscode.window.showInformationMessage(`Compact mode ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleBoldCmd = vscode.commands.registerCommand('mishu-theme.toggleBoldKeywords', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('boldKeywords', true);
-        await config.update('boldKeywords', !current, vscode.ConfigurationTarget.Global);
-        vscode.window.showInformationMessage(`Bold keywords ${!current ? 'enabled' : 'disabled'}. Reload to apply.`);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('boldKeywords', true);
+        await safeUpdate('mishuTheme', 'boldKeywords', !current);
+        await applyBoldKeywords(!current);
+        vscode.window.showInformationMessage(`Bold keywords ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleItalicCmd = vscode.commands.registerCommand('mishu-theme.toggleItalicComments', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('italicComments', true);
-        await config.update('italicComments', !current, vscode.ConfigurationTarget.Global);
-        vscode.window.showInformationMessage(`Italic comments ${!current ? 'enabled' : 'disabled'}. Reload to apply.`);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('italicComments', true);
+        await safeUpdate('mishuTheme', 'italicComments', !current);
+        await applyItalicComments(!current);
+        vscode.window.showInformationMessage(`Italic comments ${!current ? 'enabled' : 'disabled'}`);
     });
 
     const toggleContrastCmd = vscode.commands.registerCommand('mishu-theme.toggleHighContrast', async () => {
-        const config = vscode.workspace.getConfiguration('mishuTheme');
-        const current = config.get<boolean>('highContrast', false);
-        await config.update('highContrast', !current, vscode.ConfigurationTarget.Global);
-        vscode.window.showInformationMessage(`High contrast ${!current ? 'enabled' : 'disabled'}. Reload to apply.`);
+        const current = vscode.workspace.getConfiguration('mishuTheme').get<boolean>('highContrast', false);
+        await safeUpdate('mishuTheme', 'highContrast', !current);
+        await applyHighContrast(!current);
+        vscode.window.showInformationMessage(`High contrast ${!current ? 'enabled' : 'disabled'}`);
     });
 
-    const enableIconsCmd = vscode.commands.registerCommand('mishu-theme.enableFileIcons', async () => {
+    const enableIconsCmd = vscode.commands.registerCommand('mishu-theme.enableFileIcons', () => {
         vscode.commands.executeCommand('mishu-theme.setFileIconTheme');
+    });
+
+    const randomThemeCmd = vscode.commands.registerCommand('mishu-theme.randomTheme', async () => {
+        const current = getCurrentThemeName();
+        const others = THEME_VARIANTS.filter(v => v.id !== current);
+        const pick = others[Math.floor(Math.random() * others.length)];
+        await safeUpdate('workbench', 'colorTheme', pick.id);
+        vscode.window.showInformationMessage(`Random theme: ${pick.id}`);
     });
 
     const resetCmd = vscode.commands.registerCommand('mishu-theme.resetSettings', async () => {
@@ -263,16 +294,31 @@ export function activate(context: vscode.ExtensionContext) {
             'Reset all Mishu Theme settings to defaults?',
             { modal: true }, 'Yes', 'No'
         );
-        if (confirm === 'Yes') {
-            const config = vscode.workspace.getConfiguration('mishuTheme');
-            for (const key of ['accentColor', 'contrastedTabs', 'hideShadows', 'showBorders', 'compactMode', 'boldKeywords', 'italicComments', 'highContrast']) {
-                await config.update(key, undefined, vscode.ConfigurationTarget.Global);
-            }
-            const wb = vscode.workspace.getConfiguration('workbench');
-            await wb.update('colorCustomizations', undefined, vscode.ConfigurationTarget.Global);
-            await wb.update('list.indent', undefined, vscode.ConfigurationTarget.Global);
-            vscode.window.showInformationMessage('Mishu Theme settings reset to defaults');
+        if (confirm !== 'Yes') { return; }
+
+        for (const key of ['accentColor', 'contrastedTabs', 'hideShadows', 'showBorders', 'compactMode', 'boldKeywords', 'italicComments', 'highContrast']) {
+            await safeUpdate('mishuTheme', key, undefined);
         }
+
+        const current = getCurrentColorCustomizations();
+        for (const key of [...ACCENT_COLOR_KEYS, ...CONTRASTED_TABS_KEYS, ...HIDE_SHADOWS_KEYS, ...SHOW_BORDERS_KEYS]) {
+            delete current[key];
+        }
+        await safeUpdate('workbench', 'colorCustomizations', current);
+
+        const editor = vscode.workspace.getConfiguration('editor');
+        const tokenColors = editor.get<Record<string, unknown>>('tokenColorCustomizations') || {};
+        delete tokenColors['comments'];
+        delete tokenColors['keywords'];
+        delete tokenColors['strings'];
+        if (Object.keys(tokenColors).length === 0) {
+            await safeUpdate('editor', 'tokenColorCustomizations', undefined);
+        } else {
+            await safeUpdate('editor', 'tokenColorCustomizations', tokenColors);
+        }
+
+        await safeUpdate('workbench', 'list.indent', undefined);
+        vscode.window.showInformationMessage('Mishu Theme settings reset to defaults');
     });
 
     const openSettingsCmd = vscode.commands.registerCommand('mishu-theme.openSettings', () => {
@@ -289,6 +335,8 @@ export function activate(context: vscode.ExtensionContext) {
                 vscode.commands.executeCommand('mishu-theme.switchTheme');
             } else if (message.command === 'setFileIconTheme') {
                 vscode.commands.executeCommand('mishu-theme.setFileIconTheme');
+            } else if (message.command === 'randomTheme') {
+                vscode.commands.executeCommand('mishu-theme.randomTheme');
             }
         });
     });
@@ -297,7 +345,7 @@ export function activate(context: vscode.ExtensionContext) {
         switchThemeCmd, setColorThemeCmd, changeAccentCmd, setFileIconThemeCmd,
         toggleContrastedTabsCmd, toggleHideShadowsCmd, toggleShowBordersCmd,
         toggleCompactCmd, toggleBoldCmd, toggleItalicCmd, toggleContrastCmd,
-        enableIconsCmd, resetCmd, openSettingsCmd, showInfoCmd
+        enableIconsCmd, randomThemeCmd, resetCmd, openSettingsCmd, showInfoCmd
     );
 
     context.subscriptions.push(
@@ -307,7 +355,7 @@ export function activate(context: vscode.ExtensionContext) {
                 if (accent && ACCENT_COLORS[accent]) { applyAccentColor(accent); }
             }
             if (e.affectsConfiguration('workbench.colorTheme')) {
-                applyAllSettings();
+                applyAllSettings().catch(/* eslint-disable-line no-console */ console.error);
             }
         })
     );
@@ -317,30 +365,32 @@ async function migrateOldSettings(): Promise<void> {
     const config = vscode.workspace.getConfiguration('workbench');
     const currentTheme = config.get<string>('colorTheme', '');
     if (OLD_TO_NEW_THEME_MAP[currentTheme]) {
-        await config.update('colorTheme', OLD_TO_NEW_THEME_MAP[currentTheme], vscode.ConfigurationTarget.Global);
+        await safeUpdate('workbench', 'colorTheme', OLD_TO_NEW_THEME_MAP[currentTheme]);
     }
     const currentIcon = config.get<string>('iconTheme', '');
     if (OLD_TO_NEW_ICON_MAP[currentIcon]) {
-        await config.update('iconTheme', OLD_TO_NEW_ICON_MAP[currentIcon], vscode.ConfigurationTarget.Global);
+        await safeUpdate('workbench', 'iconTheme', OLD_TO_NEW_ICON_MAP[currentIcon]);
     }
 }
 
-function applyAllSettings(): void {
+async function applyAllSettings(): Promise<void> {
     const config = vscode.workspace.getConfiguration('mishuTheme');
     const accent = config.get<string>('accentColor');
-    if (accent && ACCENT_COLORS[accent]) { applyAccentColor(accent); }
-    applyContrastedTabs(config.get<boolean>('contrastedTabs', false));
-    applyHideShadows(config.get<boolean>('hideShadows', false));
-    applyShowBorders(config.get<boolean>('showBorders', false));
-    applyCompactMode(config.get<boolean>('compactMode', false));
+    if (accent && ACCENT_COLORS[accent]) { await applyAccentColor(accent); }
+    await applyContrastedTabs(config.get<boolean>('contrastedTabs', false));
+    await applyHideShadows(config.get<boolean>('hideShadows', false));
+    await applyShowBorders(config.get<boolean>('showBorders', false));
+    await applyCompactMode(config.get<boolean>('compactMode', false));
+    await applyBoldKeywords(config.get<boolean>('boldKeywords', true));
+    await applyItalicComments(config.get<boolean>('italicComments', true));
+    await applyHighContrast(config.get<boolean>('highContrast', false));
 }
 
 async function applyAccentColor(accentId: string): Promise<void> {
     const color = ACCENT_COLORS[accentId]?.color;
-    if (!color) return;
-    const wb = vscode.workspace.getConfiguration('workbench');
-    const current = wb.get<{ [key: string]: string }>('colorCustomizations') || {};
-    const accentCustomizations: { [key: string]: string } = {
+    if (!color) { return; }
+    const current = getCurrentColorCustomizations();
+    const accentCustomizations: Record<string, string> = {
         'activityBar.activeBorder': color,
         'activityBar.activeFocusBorder': color,
         'activityBarBadge.background': color,
@@ -350,115 +400,192 @@ async function applyAccentColor(accentId: string): Promise<void> {
         'button.hoverBackground': color,
         'checkbox.background': color,
         'editorCursor.foreground': color,
-        'editor.findMatchBackground': hexToRgba(color, '40'),
+        'editor.findMatchBackground': hexWithAlpha(color, '40'),
         'editor.findMatchBorder': color,
-        'editor.findMatchHighlightBackground': hexToRgba(color, '20'),
-        'editor.findMatchHighlightBorder': hexToRgba(color, '40'),
-        'editorSuggestWidget.selectedBackground': hexToRgba(color, '33'),
+        'editor.findMatchHighlightBackground': hexWithAlpha(color, '20'),
+        'editor.findMatchHighlightBorder': hexWithAlpha(color, '40'),
+        'editorSuggestWidget.selectedBackground': hexWithAlpha(color, '33'),
         'editorWidget.focusBorder': color,
         'extensionButton.prominentBackground': color,
-        'focusBorder': hexToRgba(color, '60'),
+        'focusBorder': hexWithAlpha(color, '60'),
         'input.activeBorder': color,
-        'inputOption.activeBorder': hexToRgba(color, '60'),
-        'list.activeSelectionBackground': hexToRgba(color, '33'),
+        'inputOption.activeBorder': hexWithAlpha(color, '60'),
+        'list.activeSelectionBackground': hexWithAlpha(color, '33'),
         'list.highlightForeground': color,
-        'menu.selectionBackground': hexToRgba(color, '33'),
-        'minimap.findMatchHighlight': hexToRgba(color, '60'),
+        'menu.selectionBackground': hexWithAlpha(color, '33'),
+        'minimap.findMatchHighlight': hexWithAlpha(color, '60'),
         'notificationLink.foreground': color,
         'panel.activeBorder': color,
         'panelTitle.activeBorder': color,
-        'peekView.border': hexToRgba(color, '60'),
-        'peekViewEditor.matchHighlightBackground': hexToRgba(color, '30'),
+        'peekView.border': hexWithAlpha(color, '60'),
+        'peekViewEditor.matchHighlightBackground': hexWithAlpha(color, '30'),
         'progressBar.background': color,
-        'scrollbarSlider.activeBackground': hexToRgba(color, '66'),
+        'scrollbarSlider.activeBackground': hexWithAlpha(color, '66'),
         'settings.modifiedItemIndicator': color,
-        'sideBar.activeSelectionBackground': hexToRgba(color, '33'),
+        'sideBar.activeSelectionBackground': hexWithAlpha(color, '33'),
         'sideBar.activeSelectionForeground': color,
-        'sideBarSectionHeader.border': hexToRgba(color, '30'),
+        'sideBarSectionHeader.border': hexWithAlpha(color, '30'),
         'statusBarItem.remoteBackground': color,
         'statusBarItem.remoteForeground': getThemeColors().statusBar,
         'tab.activeBorderTop': color,
         'tab.activeModifiedBorder': color,
         'textLink.activeForeground': color,
         'textLink.foreground': color,
-        'widget.border': hexToRgba(color, '30')
+        'widget.border': hexWithAlpha(color, '30')
     };
-    await wb.update('colorCustomizations', { ...current, ...accentCustomizations }, vscode.ConfigurationTarget.Global);
+    await safeUpdate('workbench', 'colorCustomizations', { ...current, ...accentCustomizations });
 }
 
 async function applyContrastedTabs(enabled: boolean): Promise<void> {
-    const wb = vscode.workspace.getConfiguration('workbench');
-    const current = wb.get<{ [key: string]: string }>('colorCustomizations') || {};
+    const current = getCurrentColorCustomizations();
     const colors = getThemeColors();
     if (enabled) {
         current['tab.activeBackground'] = colors.editor;
         current['tab.inactiveBackground'] = colors.sidebar;
-        current['tab.activeBorder'] = '#00000000';
+        current['tab.activeBorder'] = TRANSPARENT;
     } else {
-        delete current['tab.activeBackground'];
-        delete current['tab.inactiveBackground'];
-        delete current['tab.activeBorder'];
+        for (const key of CONTRASTED_TABS_KEYS) { delete current[key]; }
     }
-    await wb.update('colorCustomizations', current, vscode.ConfigurationTarget.Global);
+    await safeUpdate('workbench', 'colorCustomizations', current);
 }
 
 async function applyHideShadows(enabled: boolean): Promise<void> {
-    const wb = vscode.workspace.getConfiguration('workbench');
-    const current = wb.get<{ [key: string]: string }>('colorCustomizations') || {};
+    const current = getCurrentColorCustomizations();
     if (enabled) {
-        current['widget.shadow'] = '#00000000';
-        current['scrollbar.shadow'] = '#00000000';
-        current['editorStickyScroll.shadow'] = '#00000000';
+        current['widget.shadow'] = TRANSPARENT;
+        current['scrollbar.shadow'] = TRANSPARENT;
+        current['editorStickyScroll.shadow'] = TRANSPARENT;
     } else {
-        delete current['widget.shadow'];
-        delete current['scrollbar.shadow'];
-        delete current['editorStickyScroll.shadow'];
+        for (const key of HIDE_SHADOWS_KEYS) { delete current[key]; }
     }
-    await wb.update('colorCustomizations', current, vscode.ConfigurationTarget.Global);
+    await safeUpdate('workbench', 'colorCustomizations', current);
 }
 
 async function applyShowBorders(enabled: boolean): Promise<void> {
-    const wb = vscode.workspace.getConfiguration('workbench');
-    const current = wb.get<{ [key: string]: string }>('colorCustomizations') || {};
-    const colors = getThemeColors();
-    const borderColor = '#ffffff15';
+    const current = getCurrentColorCustomizations();
     if (enabled) {
-        current['sideBar.border'] = borderColor;
-        current['activityBar.border'] = borderColor;
-        current['statusBar.border'] = borderColor;
-        current['editorGroup.border'] = borderColor;
-        current['panel.border'] = borderColor;
+        current['sideBar.border'] = BORDER_COLOR;
+        current['activityBar.border'] = BORDER_COLOR;
+        current['statusBar.border'] = BORDER_COLOR;
+        current['editorGroup.border'] = BORDER_COLOR;
+        current['panel.border'] = BORDER_COLOR;
     } else {
-        delete current['sideBar.border'];
-        delete current['activityBar.border'];
-        delete current['statusBar.border'];
-        delete current['editorGroup.border'];
-        delete current['panel.border'];
+        for (const key of SHOW_BORDERS_KEYS) { delete current[key]; }
     }
-    await wb.update('colorCustomizations', current, vscode.ConfigurationTarget.Global);
+    await safeUpdate('workbench', 'colorCustomizations', current);
 }
 
 async function applyCompactMode(enabled: boolean): Promise<void> {
-    const wb = vscode.workspace.getConfiguration('workbench');
-    await wb.update('list.indent', enabled ? 4 : 8, vscode.ConfigurationTarget.Global);
+    await safeUpdate('workbench', 'list.indent', enabled ? COMPACT_LIST_INDENT : DEFAULT_LIST_INDENT);
+}
+
+async function applyBoldKeywords(enabled: boolean): Promise<void> {
+    const editor = vscode.workspace.getConfiguration('editor');
+    const tokenColors = editor.get<Record<string, unknown>>('tokenColorCustomizations') || {};
+
+    // Remove existing Mishu keyword rules
+    let rules = (tokenColors['textMateRules'] as Array<Record<string, unknown>>) || [];
+    rules = rules.filter((r: Record<string, unknown>) => r['_mishuKeyword'] !== true);
+
+    if (!enabled) {
+        rules.push({ scope: ['keyword', 'keyword.control', 'keyword.operator'], settings: { fontStyle: '' }, _mishuKeyword: true });
+    }
+
+    if (rules.length > 0) {
+        tokenColors['textMateRules'] = rules;
+    } else {
+        delete tokenColors['textMateRules'];
+    }
+
+    if (Object.keys(tokenColors).length === 0) {
+        await safeUpdate('editor', 'tokenColorCustomizations', undefined);
+    } else {
+        await safeUpdate('editor', 'tokenColorCustomizations', tokenColors);
+    }
+}
+
+async function applyItalicComments(enabled: boolean): Promise<void> {
+    const editor = vscode.workspace.getConfiguration('editor');
+    const tokenColors = editor.get<Record<string, unknown>>('tokenColorCustomizations') || {};
+
+    // Remove existing Mishu comment rules
+    let rules = (tokenColors['textMateRules'] as Array<Record<string, unknown>>) || [];
+    rules = rules.filter((r: Record<string, unknown>) => r['_mishuComment'] !== true);
+
+    if (!enabled) {
+        rules.push({ scope: ['comment', 'punctuation.definition.comment'], settings: { fontStyle: '' }, _mishuComment: true });
+    }
+
+    if (rules.length > 0) {
+        tokenColors['textMateRules'] = rules;
+    } else {
+        delete tokenColors['textMateRules'];
+    }
+
+    if (Object.keys(tokenColors).length === 0) {
+        await safeUpdate('editor', 'tokenColorCustomizations', undefined);
+    } else {
+        await safeUpdate('editor', 'tokenColorCustomizations', tokenColors);
+    }
+}
+
+async function applyHighContrast(enabled: boolean): Promise<void> {
+    const editor = vscode.workspace.getConfiguration('editor');
+    const tokenColors = editor.get<Record<string, unknown>>('tokenColorCustomizations') || {};
+
+    // Remove any existing Mishu HC textMateRules (by Mishu HC marker comment)
+    let rules = (tokenColors['textMateRules'] as Array<Record<string, unknown>>) || [];
+    rules = rules.filter((r: Record<string, unknown>) => r['_mishuHC'] !== true);
+
+    if (enabled) {
+        const hcRules = [
+            { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#808890' }, _mishuHC: true },
+            { scope: ['string', 'string.quoted'], settings: { foreground: '#a8d4a0' }, _mishuHC: true },
+            { scope: ['keyword', 'keyword.control', 'keyword.operator'], settings: { foreground: '#d0a0c8' }, _mishuHC: true },
+            { scope: ['variable', 'variable.other'], settings: { foreground: '#e0dcd0' }, _mishuHC: true },
+            { scope: ['entity.name.function', 'support.function'], settings: { foreground: '#a0c8e8' }, _mishuHC: true },
+            { scope: ['entity.name.class', 'entity.name.type', 'support.type'], settings: { foreground: '#e0c890' }, _mishuHC: true },
+            { scope: ['constant', 'constant.numeric', 'constant.language'], settings: { foreground: '#e0b880' }, _mishuHC: true },
+            { scope: ['storage', 'storage.type'], settings: { foreground: '#d0a0c8' }, _mishuHC: true }
+        ];
+        rules = [...rules, ...hcRules];
+    }
+
+    if (rules.length > 0) {
+        tokenColors['textMateRules'] = rules;
+    } else {
+        delete tokenColors['textMateRules'];
+    }
+
+    if (Object.keys(tokenColors).length === 0) {
+        await safeUpdate('editor', 'tokenColorCustomizations', undefined);
+    } else {
+        await safeUpdate('editor', 'tokenColorCustomizations', tokenColors);
+    }
 }
 
 function getThemeInfoHtml(): string {
+    const themeName = getCurrentThemeName();
+    const colors = getThemeColors();
+    const accent = vscode.workspace.getConfiguration('mishuTheme').get<string>('accentColor') || 'teal';
+    const accentColor = ACCENT_COLORS[accent]?.color || '#7cc8e8';
+
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
     <title>Mishu Theme</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; background: #1a1d23; color: #d4d4d8; line-height: 1.6; }
-        h1 { color: #7eb8da; margin-bottom: 10px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; background: ${colors.editor}; color: #d4d4d8; line-height: 1.6; margin: 0; }
+        h1 { color: ${accentColor}; margin-bottom: 10px; }
         h2 { color: #88b0d0; margin-top: 30px; }
-        .feature { background: #252830; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 3px solid #7eb8da; }
-        code { background: #2d3139; padding: 2px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; }
-        .btn { background: #7eb8da; color: #12141a; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; margin: 5px; }
+        .feature { background: ${colors.sidebar}; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 3px solid ${accentColor}; }
+        code { background: ${colors.widget}; padding: 2px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; }
+        .btn { background: ${accentColor}; color: ${colors.statusBar}; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; margin: 5px; }
         .btn:hover { opacity: 0.8; }
-        .btn-secondary { background: #252830; color: #d4d4d8; border: 1px solid #7eb8da; }
+        .btn-secondary { background: ${colors.sidebar}; color: #d4d4d8; border: 1px solid ${accentColor}; }
     </style>
 </head>
 <body>
@@ -467,7 +594,9 @@ function getThemeInfoHtml(): string {
     <div>
         <button class="btn" onclick="setTheme()">Set Color Theme</button>
         <button class="btn btn-secondary" onclick="setIcons()">Set File Icon Theme</button>
+        <button class="btn btn-secondary" onclick="randomTheme()">Random Theme</button>
     </div>
+    <h2>Current: ${themeName}</h2>
     <h2>Theme Variants</h2>
     <div class="feature">
         <strong>Mishu Dusk</strong> - Warm brown-gray, flagship<br>
@@ -484,11 +613,15 @@ function getThemeInfoHtml(): string {
     <div class="feature">
         <code>Mishu: Switch Theme</code> - Quick theme switcher with live preview<br>
         <code>Mishu: Change Accent Color</code> - Pick accent with preview<br>
+        <code>Mishu: Random Theme</code> - Pick a random variant<br>
         <code>Mishu: Set File Icon Theme</code> - Switch Solid/Outlined/Gradient<br>
         <code>Mishu: Toggle Contrasted Tabs</code> - Distinct active/inactive tabs<br>
         <code>Mishu: Toggle Hide Shadows</code> - Flat UI without shadows<br>
         <code>Mishu: Toggle Show Borders</code> - Section borders<br>
         <code>Mishu: Toggle Compact Mode</code> - Tighter spacing<br>
+        <code>Mishu: Toggle Bold Keywords</code> - Bold keywords<br>
+        <code>Mishu: Toggle Italic Comments</code> - Italic comments<br>
+        <code>Mishu: Toggle High Contrast</code> - Higher contrast<br>
         <code>Mishu: Open Settings</code> - Open theme settings
     </div>
     <p style="margin-top: 40px; opacity: 0.7;">Made by CodeWithMishu</p>
@@ -496,6 +629,7 @@ function getThemeInfoHtml(): string {
         const vscode = acquireVsCodeApi();
         function setTheme() { vscode.postMessage({ command: 'setColorTheme' }); }
         function setIcons() { vscode.postMessage({ command: 'setFileIconTheme' }); }
+        function randomTheme() { vscode.postMessage({ command: 'randomTheme' }); }
     </script>
 </body>
 </html>`;

@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to Mishu Theme! This document provides guidelines and information for contributors.
 
-## 🎯 Design Philosophy
+## Design Philosophy
 
 Before contributing, please understand our core principles:
 
@@ -11,12 +11,12 @@ Before contributing, please understand our core principles:
 3. **Visual Harmony**: New additions must maintain the calm, cohesive aesthetic
 4. **Accessibility**: Consider color blindness and low-vision users
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+
-- VS Code 1.74+
+- VS Code 1.93+
 - Git
 
 ### Setup
@@ -25,6 +25,9 @@ Before contributing, please understand our core principles:
 # Fork and clone the repository
 git clone https://github.com/YOUR_USERNAME/mishu-theme.git
 cd mishu-theme
+
+# Install dependencies
+npm install
 
 # Open in VS Code
 code .
@@ -36,8 +39,9 @@ code .
 2. Select your theme variant (`Ctrl+K Ctrl+T`)
 3. Open various file types to test syntax highlighting
 4. Check the integrated terminal, sidebar, and panels
+5. Run `npm run compile` to verify TypeScript compiles cleanly
 
-## 📝 How to Contribute
+## How to Contribute
 
 ### Reporting Issues
 
@@ -60,7 +64,7 @@ code .
 4. Commit with clear messages: `git commit -m "feat: add Python docstring styling"`
 5. Push and create a Pull Request
 
-## 🎨 Color Guidelines
+## Color Guidelines
 
 ### Adding New Colors
 
@@ -69,7 +73,7 @@ When adding colors, ensure they:
 - Have sufficient contrast (WCAG AA minimum)
 - Fit within the existing warm, muted palette
 - Don't introduce visual noise
-- Are consistent across all three variants
+- Are consistent across all nine variants
 
 ### Contrast Ratios
 
@@ -87,36 +91,51 @@ Use these tools to verify your color choices:
 - [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
 - [Colorblindly](https://chrome.google.com/webstore/detail/colorblindly) Chrome extension
 
-## 📁 File Structure
+## File Structure
 
 ```text
 mishu-theme/
-├── themes/
-│   ├── mishu-dark.json          # Main theme
-│   ├── mishu-dark-soft.json     # Low contrast variant
-│   └── mishu-midnight.json      # OLED variant
-├── images/
-│   ├── icon.jpg                 # Extension icon (128x128)
-│   └── preview.png              # Marketplace preview
-├── package.json                 # Extension manifest
-├── README.md                    # Documentation
-├── CHANGELOG.md                 # Version history
-├── LICENSE                      # MIT license
-└── CONTRIBUTING.md              # This file
+├── themes/                    # 9 color theme JSON files
+│   ├── mishu-dusk.json
+│   ├── mishu-frost.json
+│   ├── mishu-abyss.json
+│   ├── mishu-slate.json
+│   ├── mishu-aura.json
+│   ├── mishu-ash.json
+│   ├── mishu-grove.json
+│   ├── mishu-mist.json
+│   └── mishu-obsidian.json
+├── icons/file-icons/          # 3 icon theme variants + SVGs
+│   ├── mishu-icons.json
+│   ├── mishu-icons-outlined.json
+│   ├── mishu-icons-gradient.json
+│   └── icons/                 # 1150+ SVG icon files
+├── src/
+│   └── extension.ts           # Extension runtime logic
+├── samples/                   # Sample files for theme preview
+├── scripts/                   # Build utilities
+├── images/                    # Marketplace assets
+├── package.json               # Extension manifest
+├── tsconfig.json              # TypeScript config
+├── README.md                  # Documentation
+├── CHANGELOG.md               # Version history
+├── LICENSE                    # MIT license
+└── CONTRIBUTING.md            # This file
 ```
 
-## ✅ Pull Request Checklist
+## Pull Request Checklist
 
 - [ ] Tested with JavaScript/TypeScript
 - [ ] Tested with Python
 - [ ] Tested with HTML/CSS
 - [ ] Tested with Markdown
-- [ ] All three theme variants updated (if applicable)
+- [ ] All nine theme variants updated (if applicable)
 - [ ] No contrast accessibility issues
+- [ ] `npm run compile` passes
 - [ ] CHANGELOG.md updated
 - [ ] Screenshots provided (for visual changes)
 
-## 🏷️ Commit Message Format
+## Commit Message Format
 
 We use conventional commits:
 
@@ -146,16 +165,16 @@ fix(ui): correct notification border color
 docs: update installation instructions
 ```
 
-## 📞 Getting Help
+## Getting Help
 
 - Open an issue for bugs or questions
 - Start a discussion for ideas
 - Check existing issues before creating new ones
 
-## 📜 License
+## License
 
 By contributing, you agree that your contributions will be licensed under the MIT License.
 
 ---
 
-Thank you for helping make Mishu Theme better! 💙
+Thank you for helping make Mishu Theme better!

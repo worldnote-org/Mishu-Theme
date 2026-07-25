@@ -1,10 +1,10 @@
 # Mishu Theme
 
-A calm, low-contrast dark theme for Visual Studio Code. 9 variants, each with unique syntax colors. Built for developers who code 8+ hours a day.
+A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
 
 ![Version](https://img.shields.io/badge/version-2.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![VS Code](https://img.shields.io/badge/VS%20Code-1.80%2B-blue)
+![VS Code](https://img.shields.io/badge/VS%20Code-1.93%2B-blue)
 
 ---
 
@@ -35,12 +35,13 @@ Each variant has its own distinct personality and syntax palette:
 | **Mishu Grove** | Forest green, natural | `#78b8c8` |
 | **Mishu Mist** | Soft low-contrast, gentle | `#78a0c0` |
 | **Mishu Obsidian** | Near-black OLED, immersive | `#6898c0` |
+| **Mishu Light** | Warm off-white, eye-friendly | `#4888b8` |
 
 ---
 
 ## Features
 
-### 9 Unique Variants
+### 9 Dark Variants + 1 Light Variant
 Each variant has its own background, foreground, and complete syntax color palette. Not just background swaps.
 
 ### Working Customization Settings
@@ -86,6 +87,7 @@ Access via Command Palette (`Ctrl+Shift+P`):
 | ------- | ----------- |
 | `Mishu: Switch Theme` | Quick switcher with live preview |
 | `Mishu: Change Accent Color` | Pick accent with preview |
+| `Mishu: Random Theme` | Pick a random variant |
 | `Mishu: Set File Icon Theme` | Switch between Solid/Outlined/Gradient icons |
 | `Mishu: Toggle Contrasted Tabs` | Distinct active/inactive tabs |
 | `Mishu: Toggle Hide Shadows` | Flat UI without shadows |
@@ -94,6 +96,7 @@ Access via Command Palette (`Ctrl+Shift+P`):
 | `Mishu: Toggle Bold Keywords` | Bold keywords |
 | `Mishu: Toggle Italic Comments` | Italic comments |
 | `Mishu: Toggle High Contrast` | Higher contrast |
+| `Mishu: Show Theme Info` | Open info panel with theme details |
 | `Mishu: Open Settings` | Open theme settings |
 | `Mishu: Reset to Defaults` | Reset all settings |
 

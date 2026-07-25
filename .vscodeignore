@@ -4,6 +4,7 @@
 .github/**
 node_modules/**
 scripts/**
+samples/**
 
 # Source files (if using build step)
 src/**
@@ -11,6 +12,7 @@ src/**
 # Config files
 .gitignore
 .eslintrc.json
+eslint.config.js
 tsconfig.json
 *.log
 

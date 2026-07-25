@@ -2,7 +2,7 @@
   "name": "mishu-theme-pro",
   "displayName": "Mishu Theme Pro",
   "description": "A calm, low-contrast dark theme designed for eye comfort. 9 unique variants with distinct syntax palettes, customizable accent colors, and working UI settings.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publisher": "codewithmishu",
   "author": {
     "name": "CodeWithMishu"
@@ -28,7 +28,25 @@
     "developer experience",
     "icons",
     "oled",
-    "material"
+    "material",
+    "color theme",
+    "syntax highlighting",
+    "icon theme",
+    "file icons",
+    "vscode theme",
+    "dark mode",
+    "night mode",
+    "eye care",
+    "ergonomic",
+    "readable",
+    "muted",
+    "gentle",
+    "soft",
+    "tokyo night",
+    "one dark",
+    "dracula",
+    "gruvbox",
+    "monokai"
   ],
   "categories": [
     "Themes"
@@ -116,6 +134,11 @@
         "category": "Mishu Theme"
       },
       {
+        "command": "mishu-theme.randomTheme",
+        "title": "Mishu: Random Theme",
+        "category": "Mishu Theme"
+      },
+      {
         "command": "mishu-theme.showInfo",
         "title": "Mishu: Show Theme Info",
         "category": "Mishu Theme"
@@ -141,7 +164,18 @@
         "mishuTheme.accentColor": {
           "type": "string",
           "default": "teal",
-          "enum": ["teal", "cyan", "blue", "purple", "pink", "red", "orange", "yellow", "green", "lime"],
+          "enum": [
+            "teal",
+            "cyan",
+            "blue",
+            "purple",
+            "pink",
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "lime"
+          ],
           "enumDescriptions": [
             "Teal - Cool blue-teal accent",
             "Cyan - Bright cyan accent",
@@ -238,6 +272,11 @@
         "label": "Mishu Obsidian",
         "uiTheme": "vs-dark",
         "path": "./themes/mishu-obsidian.json"
+      },
+      {
+        "label": "Mishu Light",
+        "uiTheme": "vs",
+        "path": "./themes/mishu-light.json"
       }
     ],
     "iconThemes": [
@@ -262,6 +301,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "lint": "eslint src/ --ext .ts",
     "pretest": "npm run compile",
     "package": "vsce package",
     "publish": "vsce publish"
@@ -269,6 +309,9 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "eslint": "^10.8.0",
     "typescript": "^5.0.0"
   }
 }

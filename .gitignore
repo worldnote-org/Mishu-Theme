@@ -5,6 +5,7 @@ node_modules/
 *.vsix
 out/
 dist/
+build/
 
 # OS files
 .DS_Store
@@ -17,38 +18,10 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Environment
 .env
 .env.local
-
-# Added by GitGuard (Node.js, Python)
-# Environment-specific local files may contain sensitive overrides
 .env.*.local
-# Development environment secrets should not be shared
-.env.development.local
-# Production secrets must never be committed to version control
-.env.production.local
-yarn-debug.log*
-yarn-error.log*
-build/
-coverage/
-# Any environment file may contain sensitive configuration
-*.env
-venv/
-.venv/
-env/
-ENV/
-__pycache__/
-*.py[cod]
-*.so
-.ipynb_checkpoints/
-# SQLite database files may contain sensitive data
-*.sqlite3
-# Django default SQLite database should not be committed
-db.sqlite3
-*.db
-# Secrets file should never be committed
-secrets.json
-# Local settings often contain secrets and should not be committed
-local_settings.py
