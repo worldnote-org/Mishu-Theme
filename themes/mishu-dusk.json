@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Dusk",
+  "name": "WorldNote Dusk",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

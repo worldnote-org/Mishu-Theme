@@ -18,22 +18,22 @@ const ACCENT_COLORS: Record<string, { name: string; color: string }> = {
 };
 
 const THEME_VARIANTS = [
-    { label: '$(color-mode) Mishu Dusk', description: 'Warm brown-gray, flagship', id: 'Mishu Dusk' },
-    { label: '$(color-mode) Mishu Frost', description: 'Cool blue-teal, icy crisp', id: 'Mishu Frost' },
-    { label: '$(color-mode) Mishu Abyss', description: 'Deep ocean blue, mysterious', id: 'Mishu Abyss' },
-    { label: '$(color-mode) Mishu Slate', description: 'Dark industrial gray', id: 'Mishu Slate' },
-    { label: '$(color-mode) Mishu Aura', description: 'Purple-violet, ethereal', id: 'Mishu Aura' },
-    { label: '$(color-mode) Mishu Ash', description: 'Pure neutral gray', id: 'Mishu Ash' },
-    { label: '$(color-mode) Mishu Grove', description: 'Forest green, natural', id: 'Mishu Grove' },
-    { label: '$(color-mode) Mishu Mist', description: 'Soft low-contrast, gentle', id: 'Mishu Mist' },
-    { label: '$(color-mode) Mishu Obsidian', description: 'Near-black OLED, immersive', id: 'Mishu Obsidian' },
-    { label: '$(color-mode) Mishu Light', description: 'Warm off-white, eye-friendly', id: 'Mishu Light' }
+    { label: '$(color-mode) WorldNote Dusk', description: 'Warm brown-gray, flagship', id: 'Mishu Dusk' },
+    { label: '$(color-mode) WorldNote Frost', description: 'Cool blue-teal, icy crisp', id: 'Mishu Frost' },
+    { label: '$(color-mode) WorldNote Abyss', description: 'Deep ocean blue, mysterious', id: 'Mishu Abyss' },
+    { label: '$(color-mode) WorldNote Slate', description: 'Dark industrial gray', id: 'Mishu Slate' },
+    { label: '$(color-mode) WorldNote Aura', description: 'Purple-violet, ethereal', id: 'Mishu Aura' },
+    { label: '$(color-mode) WorldNote Ash', description: 'Pure neutral gray', id: 'Mishu Ash' },
+    { label: '$(color-mode) WorldNote Grove', description: 'Forest green, natural', id: 'Mishu Grove' },
+    { label: '$(color-mode) WorldNote Mist', description: 'Soft low-contrast, gentle', id: 'Mishu Mist' },
+    { label: '$(color-mode) WorldNote Obsidian', description: 'Near-black OLED, immersive', id: 'Mishu Obsidian' },
+    { label: '$(color-mode) WorldNote Light', description: 'Warm off-white, eye-friendly', id: 'Mishu Light' }
 ];
 
 const ICON_THEMES = [
-    { label: '$(file-media) Mishu Icons', description: 'Solid file icons', id: 'mishu-icons' },
-    { label: '$(file-media) Mishu Icons Outlined', description: 'Outlined file icons', id: 'mishu-icons-outlined' },
-    { label: '$(file-media) Mishu Icons Gradient', description: 'Gradient file icons', id: 'mishu-icons-gradient' }
+    { label: '$(file-media) WorldNote Icons', description: 'Solid file icons', id: 'mishu-icons' },
+    { label: '$(file-media) WorldNote Icons Outlined', description: 'Outlined file icons', id: 'mishu-icons-outlined' },
+    { label: '$(file-media) WorldNote Icons Gradient', description: 'Gradient file icons', id: 'mishu-icons-gradient' }
 ];
 
 const OLD_TO_NEW_THEME_MAP: Record<string, string> = {
@@ -130,8 +130,8 @@ export function activate(context: vscode.ExtensionContext) {
 
         const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = THEME_VARIANTS;
-        quickPick.placeholder = 'Select a Mishu Theme variant (arrow keys to preview)';
-        quickPick.title = 'Mishu Theme: Switch Theme';
+        quickPick.placeholder = 'Select a WorldNote Theme variant (arrow keys to preview)';
+        quickPick.title = 'WorldNote Theme: Switch Theme';
         quickPick.matchOnDescription = true;
 
         quickPick.onDidChangeActive(async (items) => {
@@ -144,7 +144,7 @@ export function activate(context: vscode.ExtensionContext) {
             const selected = quickPick.selectedItems[0];
             if (selected) {
                 await safeUpdate('workbench', 'colorTheme', selected.id);
-                vscode.window.showInformationMessage(`Switched to ${selected.id}`);
+                vscode.window.showInformationMessage(`Switched to ${selected.label.replace('$(color-mode) ', '')}`);
             }
             quickPick.hide();
         });
@@ -173,7 +173,7 @@ export function activate(context: vscode.ExtensionContext) {
         const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = items;
         quickPick.placeholder = 'Select an accent color (arrow keys to preview)';
-        quickPick.title = 'Mishu Theme: Change Accent Color';
+        quickPick.title = 'WorldNote Theme: Change Accent Color';
 
         quickPick.onDidChangeActive(async (activeItems) => {
             if (activeItems[0]) {
@@ -201,7 +201,7 @@ export function activate(context: vscode.ExtensionContext) {
         const quickPick = vscode.window.createQuickPick<QuickPickItemWithId>();
         quickPick.items = ICON_THEMES;
         quickPick.placeholder = 'Select a file icon theme (arrow keys to preview)';
-        quickPick.title = 'Mishu Theme: Set File Icon Theme';
+        quickPick.title = 'WorldNote Theme: Set File Icon Theme';
 
         quickPick.onDidChangeActive(async (items) => {
             if (items[0]) {
@@ -286,12 +286,12 @@ export function activate(context: vscode.ExtensionContext) {
         const others = THEME_VARIANTS.filter(v => v.id !== current);
         const pick = others[Math.floor(Math.random() * others.length)];
         await safeUpdate('workbench', 'colorTheme', pick.id);
-        vscode.window.showInformationMessage(`Random theme: ${pick.id}`);
+        vscode.window.showInformationMessage(`Random theme: ${pick.label.replace('$(color-mode) ', '')}`);
     });
 
     const resetCmd = vscode.commands.registerCommand('mishu-theme.resetSettings', async () => {
         const confirm = await vscode.window.showWarningMessage(
-            'Reset all Mishu Theme settings to defaults?',
+            'Reset all WorldNote Theme settings to defaults?',
             { modal: true }, 'Yes', 'No'
         );
         if (confirm !== 'Yes') { return; }
@@ -318,7 +318,7 @@ export function activate(context: vscode.ExtensionContext) {
         }
 
         await safeUpdate('workbench', 'list.indent', undefined);
-        vscode.window.showInformationMessage('Mishu Theme settings reset to defaults');
+        vscode.window.showInformationMessage('WorldNote Theme settings reset to defaults');
     });
 
     const openSettingsCmd = vscode.commands.registerCommand('mishu-theme.openSettings', () => {
@@ -327,7 +327,7 @@ export function activate(context: vscode.ExtensionContext) {
 
     const showInfoCmd = vscode.commands.registerCommand('mishu-theme.showInfo', () => {
         const panel = vscode.window.createWebviewPanel(
-            'mishuThemeInfo', 'Mishu Theme', vscode.ViewColumn.One, { enableScripts: true }
+            'mishuThemeInfo', 'WorldNote Theme', vscode.ViewColumn.One, { enableScripts: true }
         );
         panel.webview.html = getThemeInfoHtml();
         panel.webview.onDidReceiveMessage(message => {
@@ -565,7 +565,7 @@ async function applyHighContrast(enabled: boolean): Promise<void> {
 }
 
 function getThemeInfoHtml(): string {
-    const themeName = getCurrentThemeName();
+    const themeName = THEME_VARIANTS.find(variant => variant.id === getCurrentThemeName())?.label.replace('$(color-mode) ', '') || 'Other theme';
     const colors = getThemeColors();
     const accent = vscode.workspace.getConfiguration('mishuTheme').get<string>('accentColor') || 'teal';
     const accentColor = ACCENT_COLORS[accent]?.color || '#7cc8e8';
@@ -576,7 +576,7 @@ function getThemeInfoHtml(): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-    <title>Mishu Theme</title>
+    <title>WorldNote Theme</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; background: ${colors.editor}; color: #d4d4d8; line-height: 1.6; margin: 0; }
         h1 { color: ${accentColor}; margin-bottom: 10px; }
@@ -589,7 +589,7 @@ function getThemeInfoHtml(): string {
     </style>
 </head>
 <body>
-    <h1>Mishu Theme</h1>
+    <h1>WorldNote Theme</h1>
     <p>A calm, low-contrast dark theme designed for eye comfort during long coding sessions.</p>
     <div>
         <button class="btn" onclick="setTheme()">Set Color Theme</button>
@@ -599,30 +599,31 @@ function getThemeInfoHtml(): string {
     <h2>Current: ${themeName}</h2>
     <h2>Theme Variants</h2>
     <div class="feature">
-        <strong>Mishu Dusk</strong> - Warm brown-gray, flagship<br>
-        <strong>Mishu Frost</strong> - Cool blue-teal, icy crisp<br>
-        <strong>Mishu Abyss</strong> - Deep ocean blue, mysterious<br>
-        <strong>Mishu Slate</strong> - Dark industrial gray<br>
-        <strong>Mishu Aura</strong> - Purple-violet, ethereal<br>
-        <strong>Mishu Ash</strong> - Pure neutral gray<br>
-        <strong>Mishu Grove</strong> - Forest green, natural<br>
-        <strong>Mishu Mist</strong> - Soft low-contrast, gentle<br>
-        <strong>Mishu Obsidian</strong> - Near-black OLED, immersive
+        <strong>WorldNote Dusk</strong> - Warm brown-gray, flagship<br>
+        <strong>WorldNote Frost</strong> - Cool blue-teal, icy crisp<br>
+        <strong>WorldNote Abyss</strong> - Deep ocean blue, mysterious<br>
+        <strong>WorldNote Slate</strong> - Dark industrial gray<br>
+        <strong>WorldNote Aura</strong> - Purple-violet, ethereal<br>
+        <strong>WorldNote Ash</strong> - Pure neutral gray<br>
+        <strong>WorldNote Grove</strong> - Forest green, natural<br>
+        <strong>WorldNote Mist</strong> - Soft low-contrast, gentle<br>
+        <strong>WorldNote Obsidian</strong> - Near-black OLED, immersive<br>
+        <strong>WorldNote Light</strong> - Warm off-white, eye-friendly
     </div>
     <h2>Commands</h2>
     <div class="feature">
-        <code>Mishu: Switch Theme</code> - Quick theme switcher with live preview<br>
-        <code>Mishu: Change Accent Color</code> - Pick accent with preview<br>
-        <code>Mishu: Random Theme</code> - Pick a random variant<br>
-        <code>Mishu: Set File Icon Theme</code> - Switch Solid/Outlined/Gradient<br>
-        <code>Mishu: Toggle Contrasted Tabs</code> - Distinct active/inactive tabs<br>
-        <code>Mishu: Toggle Hide Shadows</code> - Flat UI without shadows<br>
-        <code>Mishu: Toggle Show Borders</code> - Section borders<br>
-        <code>Mishu: Toggle Compact Mode</code> - Tighter spacing<br>
-        <code>Mishu: Toggle Bold Keywords</code> - Bold keywords<br>
-        <code>Mishu: Toggle Italic Comments</code> - Italic comments<br>
-        <code>Mishu: Toggle High Contrast</code> - Higher contrast<br>
-        <code>Mishu: Open Settings</code> - Open theme settings
+        <code>WorldNote Theme: Switch Theme</code> - Quick theme switcher with live preview<br>
+        <code>WorldNote Theme: Change Accent Color</code> - Pick accent with preview<br>
+        <code>WorldNote Theme: Random Theme</code> - Pick a random variant<br>
+        <code>WorldNote Theme: Set File Icon Theme</code> - Switch Solid/Outlined/Gradient<br>
+        <code>WorldNote Theme: Toggle Contrasted Tabs</code> - Distinct active/inactive tabs<br>
+        <code>WorldNote Theme: Toggle Hide Shadows</code> - Flat UI without shadows<br>
+        <code>WorldNote Theme: Toggle Show Borders</code> - Section borders<br>
+        <code>WorldNote Theme: Toggle Compact Mode</code> - Tighter spacing<br>
+        <code>WorldNote Theme: Toggle Bold Keywords</code> - Bold keywords<br>
+        <code>WorldNote Theme: Toggle Italic Comments</code> - Italic comments<br>
+        <code>WorldNote Theme: Toggle High Contrast</code> - Higher contrast<br>
+        <code>WorldNote Theme: Open Settings</code> - Open theme settings
     </div>
     <p style="margin-top: 40px; opacity: 0.7;">Maintained by WorldNote</p>
     <script>

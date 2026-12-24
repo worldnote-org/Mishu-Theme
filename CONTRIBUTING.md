@@ -1,6 +1,6 @@
-# Contributing to Mishu Theme
+# Contributing to WorldNote Theme
 
-Thank you for your interest in contributing to Mishu Theme! This document provides guidelines and information for contributors.
+Thank you for your interest in contributing to WorldNote Theme! This document provides guidelines and information for contributors.
 
 ## Design Philosophy
 
@@ -94,7 +94,7 @@ Use these tools to verify your color choices:
 ## File Structure
 
 ```text
-mishu-theme/
+worldnote-theme/
 ├── themes/                    # 9 color theme JSON files
 │   ├── mishu-dusk.json
 │   ├── mishu-frost.json
@@ -177,4 +177,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ---
 
-Thank you for helping make Mishu Theme better!
+Thank you for helping make WorldNote Theme better!

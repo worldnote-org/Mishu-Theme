@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Obsidian",
+  "name": "WorldNote Obsidian",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Grove",
+  "name": "WorldNote Grove",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

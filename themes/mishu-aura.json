@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Aura",
+  "name": "WorldNote Aura",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

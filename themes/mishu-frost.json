@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Frost",
+  "name": "WorldNote Frost",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

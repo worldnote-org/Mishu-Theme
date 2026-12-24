@@ -2,7 +2,7 @@
   "name": "worldnote-theme",
   "displayName": "WorldNote Theme",
   "description": "A calm, low-contrast dark theme designed for eye comfort. 10 variants with distinct syntax palettes, customizable accent colors, and working UI settings.",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "publisher": "worldnote",
   "author": {
     "name": "WorldNote",
@@ -64,85 +64,85 @@
     "commands": [
       {
         "command": "mishu-theme.switchTheme",
-        "title": "Mishu: Switch Theme",
-        "category": "Mishu Theme"
+        "title": "Switch Theme",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.setColorTheme",
         "title": "Set Color Theme",
-        "category": "Mishu Theme",
+        "category": "WorldNote Theme",
         "icon": "$(color-mode)"
       },
       {
         "command": "mishu-theme.setFileIconTheme",
         "title": "Set File Icon Theme",
-        "category": "Mishu Theme",
+        "category": "WorldNote Theme",
         "icon": "$(file-media)"
       },
       {
         "command": "mishu-theme.changeAccent",
-        "title": "Mishu: Change Accent Color",
-        "category": "Mishu Theme"
+        "title": "Change Accent Color",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleContrastedTabs",
-        "title": "Mishu: Toggle Contrasted Tabs",
-        "category": "Mishu Theme"
+        "title": "Toggle Contrasted Tabs",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleHideShadows",
-        "title": "Mishu: Toggle Hide Shadows",
-        "category": "Mishu Theme"
+        "title": "Toggle Hide Shadows",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleShowBorders",
-        "title": "Mishu: Toggle Show Borders",
-        "category": "Mishu Theme"
+        "title": "Toggle Show Borders",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleCompact",
-        "title": "Mishu: Toggle Compact Mode",
-        "category": "Mishu Theme"
+        "title": "Toggle Compact Mode",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleBoldKeywords",
-        "title": "Mishu: Toggle Bold Keywords",
-        "category": "Mishu Theme"
+        "title": "Toggle Bold Keywords",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleItalicComments",
-        "title": "Mishu: Toggle Italic Comments",
-        "category": "Mishu Theme"
+        "title": "Toggle Italic Comments",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.toggleHighContrast",
-        "title": "Mishu: Toggle High Contrast",
-        "category": "Mishu Theme"
+        "title": "Toggle High Contrast",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.enableFileIcons",
-        "title": "Mishu: Enable File Icons",
-        "category": "Mishu Theme"
+        "title": "Enable File Icons",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.resetSettings",
-        "title": "Mishu: Reset to Defaults",
-        "category": "Mishu Theme"
+        "title": "Reset to Defaults",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.openSettings",
-        "title": "Mishu: Open Settings",
-        "category": "Mishu Theme"
+        "title": "Open Settings",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.randomTheme",
-        "title": "Mishu: Random Theme",
-        "category": "Mishu Theme"
+        "title": "Random Theme",
+        "category": "WorldNote Theme"
       },
       {
         "command": "mishu-theme.showInfo",
-        "title": "Mishu: Show Theme Info",
-        "category": "Mishu Theme"
+        "title": "Show Theme Info",
+        "category": "WorldNote Theme"
       }
     ],
     "menus": {
@@ -160,7 +160,7 @@
       ]
     },
     "configuration": {
-      "title": "Mishu Theme",
+      "title": "WorldNote Theme",
       "properties": {
         "mishuTheme.accentColor": {
           "type": "string",
@@ -230,70 +230,80 @@
     },
     "themes": [
       {
-        "label": "Mishu Dusk",
+        "label": "WorldNote Dusk",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-dusk.json"
+        "path": "./themes/mishu-dusk.json",
+        "id": "Mishu Dusk"
       },
       {
-        "label": "Mishu Frost",
+        "label": "WorldNote Frost",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-frost.json"
+        "path": "./themes/mishu-frost.json",
+        "id": "Mishu Frost"
       },
       {
-        "label": "Mishu Abyss",
+        "label": "WorldNote Abyss",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-abyss.json"
+        "path": "./themes/mishu-abyss.json",
+        "id": "Mishu Abyss"
       },
       {
-        "label": "Mishu Slate",
+        "label": "WorldNote Slate",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-slate.json"
+        "path": "./themes/mishu-slate.json",
+        "id": "Mishu Slate"
       },
       {
-        "label": "Mishu Aura",
+        "label": "WorldNote Aura",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-aura.json"
+        "path": "./themes/mishu-aura.json",
+        "id": "Mishu Aura"
       },
       {
-        "label": "Mishu Ash",
+        "label": "WorldNote Ash",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-ash.json"
+        "path": "./themes/mishu-ash.json",
+        "id": "Mishu Ash"
       },
       {
-        "label": "Mishu Grove",
+        "label": "WorldNote Grove",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-grove.json"
+        "path": "./themes/mishu-grove.json",
+        "id": "Mishu Grove"
       },
       {
-        "label": "Mishu Mist",
+        "label": "WorldNote Mist",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-mist.json"
+        "path": "./themes/mishu-mist.json",
+        "id": "Mishu Mist"
       },
       {
-        "label": "Mishu Obsidian",
+        "label": "WorldNote Obsidian",
         "uiTheme": "vs-dark",
-        "path": "./themes/mishu-obsidian.json"
+        "path": "./themes/mishu-obsidian.json",
+        "id": "Mishu Obsidian"
       },
       {
-        "label": "Mishu Light",
+        "label": "WorldNote Light",
         "uiTheme": "vs",
-        "path": "./themes/mishu-light.json"
+        "path": "./themes/mishu-light.json",
+        "id": "Mishu Light"
       }
     ],
     "iconThemes": [
       {
         "id": "mishu-icons",
-        "label": "Mishu Icons",
+        "label": "WorldNote Icons",
         "path": "./icons/file-icons/mishu-icons.json"
       },
       {
         "id": "mishu-icons-outlined",
-        "label": "Mishu Icons Outlined",
+        "label": "WorldNote Icons Outlined",
         "path": "./icons/file-icons/mishu-icons-outlined.json"
       },
       {
         "id": "mishu-icons-gradient",
-        "label": "Mishu Icons Gradient",
+        "label": "WorldNote Icons Gradient",
         "path": "./icons/file-icons/mishu-icons-gradient.json"
       }
     ]

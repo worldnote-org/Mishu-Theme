@@ -1,7 +1,7 @@
 # Sample YAML configuration file for theme preview
 # Demonstrates YAML syntax highlighting
 
-name: mishu-theme-config
+name: worldnote-theme-config
 version: "1.0.0"
 description: >
   A calm, low-contrast dark theme designed for 
@@ -78,9 +78,9 @@ features:
 
 # Metadata
 metadata:
-  author: CodeWithMishu
+  author: WorldNote
   license: MIT
-  repository: https://github.com/codewithmishu/mishu-theme
+  repository: https://github.com/worldnote-org/worldnote-theme
   created_at: 2026-02-08
   tags:
     - theme

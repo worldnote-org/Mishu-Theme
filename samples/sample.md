@@ -1,4 +1,4 @@
-# Mishu Theme - Sample Markdown
+# WorldNote Theme - Sample Markdown
 
 > A calm, low-contrast dark theme designed for **eye comfort** during long coding sessions.
 
@@ -25,10 +25,10 @@ Colors are assigned based on importance:
 
 ```bash
 # Clone the repository
-git clone https://github.com/codewithmishu/mishu-theme.git
+git clone https://github.com/worldnote-org/worldnote-theme.git
 
 # Navigate to directory
-cd mishu-theme
+cd worldnote-theme
 
 # Install dependencies (if any)
 npm install
@@ -65,7 +65,7 @@ print(fibonacci(10))
 
 ## Links
 
-- [GitHub Repository](https://github.com/codewithmishu/mishu-theme)
+- [GitHub Repository](https://github.com/worldnote-org/worldnote-theme)
 - [VS Code Marketplace](https://marketplace.visualstudio.com)
 - [Documentation](https://docs.example.com)
 
@@ -94,4 +94,4 @@ The quadratic formula: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
 
 ---
 
-**Made with 💙 by [CodeWithMishu](https://github.com/codewithmishu)**
+**Made with 💙 by [WorldNote](https://github.com/worldnote-org)**

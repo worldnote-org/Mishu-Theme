@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Abyss",
+  "name": "WorldNote Abyss",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Mishu Mist",
+  "name": "WorldNote Mist",
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {

@@ -1,11 +1,11 @@
 # WorldNote Theme
 
-> **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The WorldNote edition uses the extension ID `worldnote.worldnote-theme`, replacing [`codewithmishu.mishu-theme-pro`](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). When installing the WorldNote edition, disable or uninstall the legacy extension to avoid duplicate commands. Existing settings keys are retained; extension-specific stored state may require migration.
+> **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The WorldNote edition uses the extension ID `worldnote.worldnote-theme`, replacing [`codewithmishu.mishu-theme-pro`](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). When installing the WorldNote edition, disable or uninstall the legacy extension to avoid duplicate commands. Existing theme IDs, icon IDs, settings keys, and command IDs are retained for compatibility; their visible labels are now WorldNote-branded. Extension-specific stored state may require migration.
 
 
 A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
 
-![Version](https://img.shields.io/badge/version-2.0.2-blue)
+![Version](https://img.shields.io/badge/version-2.0.3-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![VS Code](https://img.shields.io/badge/VS%20Code-1.93%2B-blue)
 
@@ -29,16 +29,16 @@ Each variant has its own distinct personality and syntax palette:
 
 | Variant | Personality | Accent |
 | ------- | ----------- | ------ |
-| **Mishu Dusk** | Warm brown-gray, flagship | `#7eb8da` |
-| **Mishu Frost** | Cool blue-teal, icy crisp | `#7cc8e8` |
-| **Mishu Abyss** | Deep ocean blue, mysterious | `#68a8d8` |
-| **Mishu Slate** | Dark industrial gray, minimal | `#78a8d0` |
-| **Mishu Aura** | Purple-violet, ethereal | `#b898d8` |
-| **Mishu Ash** | Pure neutral gray, sterile | `#88a8c8` |
-| **Mishu Grove** | Forest green, natural | `#78b8c8` |
-| **Mishu Mist** | Soft low-contrast, gentle | `#78a0c0` |
-| **Mishu Obsidian** | Near-black OLED, immersive | `#6898c0` |
-| **Mishu Light** | Warm off-white, eye-friendly | `#4888b8` |
+| **WorldNote Dusk** | Warm brown-gray, flagship | `#7eb8da` |
+| **WorldNote Frost** | Cool blue-teal, icy crisp | `#7cc8e8` |
+| **WorldNote Abyss** | Deep ocean blue, mysterious | `#68a8d8` |
+| **WorldNote Slate** | Dark industrial gray, minimal | `#78a8d0` |
+| **WorldNote Aura** | Purple-violet, ethereal | `#b898d8` |
+| **WorldNote Ash** | Pure neutral gray, sterile | `#88a8c8` |
+| **WorldNote Grove** | Forest green, natural | `#78b8c8` |
+| **WorldNote Mist** | Soft low-contrast, gentle | `#78a0c0` |
+| **WorldNote Obsidian** | Near-black OLED, immersive | `#6898c0` |
+| **WorldNote Light** | Warm off-white, eye-friendly | `#4888b8` |
 
 ---
 
@@ -80,7 +80,7 @@ Complete coverage of editor, sidebar, activity bar, status bar, tabs, terminal, 
 2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (macOS)
 3. Search for **"WorldNote Theme"**
 4. Click **Install**
-5. Press `Ctrl+K Ctrl+T` and select a Mishu variant
+5. Press `Ctrl+K Ctrl+T` and select a WorldNote variant
 
 ### Commands
 
@@ -88,20 +88,20 @@ Access via Command Palette (`Ctrl+Shift+P`):
 
 | Command | Description |
 | ------- | ----------- |
-| `Mishu: Switch Theme` | Quick switcher with live preview |
-| `Mishu: Change Accent Color` | Pick accent with preview |
-| `Mishu: Random Theme` | Pick a random variant |
-| `Mishu: Set File Icon Theme` | Switch between Solid/Outlined/Gradient icons |
-| `Mishu: Toggle Contrasted Tabs` | Distinct active/inactive tabs |
-| `Mishu: Toggle Hide Shadows` | Flat UI without shadows |
-| `Mishu: Toggle Show Borders` | Section borders |
-| `Mishu: Toggle Compact Mode` | Tighter spacing |
-| `Mishu: Toggle Bold Keywords` | Bold keywords |
-| `Mishu: Toggle Italic Comments` | Italic comments |
-| `Mishu: Toggle High Contrast` | Higher contrast |
-| `Mishu: Show Theme Info` | Open info panel with theme details |
-| `Mishu: Open Settings` | Open theme settings |
-| `Mishu: Reset to Defaults` | Reset all settings |
+| `WorldNote Theme: Switch Theme` | Quick switcher with live preview |
+| `WorldNote Theme: Change Accent Color` | Pick accent with preview |
+| `WorldNote Theme: Random Theme` | Pick a random variant |
+| `WorldNote Theme: Set File Icon Theme` | Switch between Solid/Outlined/Gradient icons |
+| `WorldNote Theme: Toggle Contrasted Tabs` | Distinct active/inactive tabs |
+| `WorldNote Theme: Toggle Hide Shadows` | Flat UI without shadows |
+| `WorldNote Theme: Toggle Show Borders` | Section borders |
+| `WorldNote Theme: Toggle Compact Mode` | Tighter spacing |
+| `WorldNote Theme: Toggle Bold Keywords` | Bold keywords |
+| `WorldNote Theme: Toggle Italic Comments` | Italic comments |
+| `WorldNote Theme: Toggle High Contrast` | Higher contrast |
+| `WorldNote Theme: Show Theme Info` | Open info panel with theme details |
+| `WorldNote Theme: Open Settings` | Open theme settings |
+| `WorldNote Theme: Reset to Defaults` | Reset all settings |
 
 ---
 
@@ -146,15 +146,15 @@ If you were using the old variant names, they auto-migrate:
 
 | Old Name | New Name |
 | -------- | -------- |
-| Mishu Teal | Mishu Frost |
-| Mishu Ocean | Mishu Abyss |
-| Mishu Carbon | Mishu Slate |
-| Mishu Palenight | Mishu Aura |
-| Mishu Graphene | Mishu Ash |
-| Mishu Deepforest | Mishu Grove |
-| Mishu Dark | Mishu Dusk |
-| Mishu Dark Soft | Mishu Mist |
-| Mishu Midnight | Mishu Obsidian |
+| Mishu Teal | WorldNote Frost |
+| Mishu Ocean | WorldNote Abyss |
+| Mishu Carbon | WorldNote Slate |
+| Mishu Palenight | WorldNote Aura |
+| Mishu Graphene | WorldNote Ash |
+| Mishu Deepforest | WorldNote Grove |
+| Mishu Dark | WorldNote Dusk |
+| Mishu Dark Soft | WorldNote Mist |
+| Mishu Midnight | WorldNote Obsidian |
 
 ---
 

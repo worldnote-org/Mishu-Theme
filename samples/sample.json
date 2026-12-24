@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "mishu-theme-config",
+  "name": "worldnote-theme-config",
   "version": "1.0.0",
   "description": "Sample JSON configuration file for theme preview",
   
@@ -56,9 +56,9 @@
   ],
   
   "metadata": {
-    "author": "CodeWithMishu",
+    "author": "WorldNote",
     "license": "MIT",
-    "repository": "https://github.com/codewithmishu/mishu-theme",
+    "repository": "https://github.com/worldnote-org/worldnote-theme",
     "createdAt": "2026-02-08T00:00:00.000Z",
     "tags": ["theme", "dark", "low-contrast", "eye-comfort"]
   },
