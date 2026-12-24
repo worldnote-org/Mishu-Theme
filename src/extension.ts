@@ -624,7 +624,7 @@ function getThemeInfoHtml(): string {
         <code>Mishu: Toggle High Contrast</code> - Higher contrast<br>
         <code>Mishu: Open Settings</code> - Open theme settings
     </div>
-    <p style="margin-top: 40px; opacity: 0.7;">Made by CodeWithMishu</p>
+    <p style="margin-top: 40px; opacity: 0.7;">Maintained by WorldNote</p>
     <script>
         const vscode = acquireVsCodeApi();
         function setTheme() { vscode.postMessage({ command: 'setColorTheme' }); }

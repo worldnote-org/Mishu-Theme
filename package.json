@@ -1,22 +1,23 @@
 {
-  "name": "mishu-theme-pro",
-  "displayName": "Mishu Theme Pro",
-  "description": "A calm, low-contrast dark theme designed for eye comfort. 9 unique variants with distinct syntax palettes, customizable accent colors, and working UI settings.",
+  "name": "worldnote-theme",
+  "displayName": "WorldNote Theme Pro",
+  "description": "A calm, low-contrast dark theme designed for eye comfort. 10 variants with distinct syntax palettes, customizable accent colors, and working UI settings.",
   "version": "2.0.1",
-  "publisher": "codewithmishu",
+  "publisher": "worldnote",
   "author": {
-    "name": "CodeWithMishu"
+    "name": "WorldNote",
+    "url": "https://worldnote.in"
   },
   "license": "MIT",
   "main": "./out/extension.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codewithmishu/mishu-theme"
+    "url": "https://github.com/worldnote-org/Mishu-Theme.git"
   },
   "bugs": {
-    "url": "https://github.com/codewithmishu/mishu-theme/issues"
+    "url": "https://github.com/worldnote-org/Mishu-Theme/issues"
   },
-  "homepage": "https://github.com/codewithmishu/mishu-theme#readme",
+  "homepage": "https://github.com/worldnote-org/Mishu-Theme#readme",
   "keywords": [
     "theme",
     "dark theme",
@@ -149,12 +150,12 @@
         {
           "command": "mishu-theme.setColorTheme",
           "group": "1_mishu@1",
-          "when": "extension == codewithmishu.mishu-theme && extensionStatus == installed"
+          "when": "extension == worldnote.worldnote-theme && extensionStatus == installed"
         },
         {
           "command": "mishu-theme.setFileIconTheme",
           "group": "1_mishu@2",
-          "when": "extension == codewithmishu.mishu-theme && extensionStatus == installed"
+          "when": "extension == worldnote.worldnote-theme && extensionStatus == installed"
         }
       ]
     },
@@ -313,5 +314,23 @@
     "@typescript-eslint/parser": "^8.65.0",
     "eslint": "^10.8.0",
     "typescript": "^5.0.0"
-  }
+  },
+  "activationEvents": [
+    "onCommand:mishu-theme.switchTheme",
+    "onCommand:mishu-theme.setColorTheme",
+    "onCommand:mishu-theme.setFileIconTheme",
+    "onCommand:mishu-theme.changeAccent",
+    "onCommand:mishu-theme.toggleContrastedTabs",
+    "onCommand:mishu-theme.toggleHideShadows",
+    "onCommand:mishu-theme.toggleShowBorders",
+    "onCommand:mishu-theme.toggleCompact",
+    "onCommand:mishu-theme.toggleBoldKeywords",
+    "onCommand:mishu-theme.toggleItalicComments",
+    "onCommand:mishu-theme.toggleHighContrast",
+    "onCommand:mishu-theme.enableFileIcons",
+    "onCommand:mishu-theme.resetSettings",
+    "onCommand:mishu-theme.openSettings",
+    "onCommand:mishu-theme.randomTheme",
+    "onCommand:mishu-theme.showInfo"
+  ]
 }

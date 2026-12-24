@@ -1,4 +1,7 @@
-# Mishu Theme
+# WorldNote Theme Pro
+
+> **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The replacement extension ID is `worldnote.worldnote-theme` (release pending). Until it is published, use the [existing VS Code Marketplace listing](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). After the replacement is available, install it and disable or uninstall the legacy extension to avoid duplicate commands. Your existing settings keys are retained; extension-specific stored state may require migration.
+
 
 A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
 
@@ -10,7 +13,7 @@ A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), 
 
 ## What This Theme Is
 
-Mishu Theme is a dark color theme designed around one principle: **reduce eye strain without sacrificing readability**.
+WorldNote Theme Pro (formerly Mishu Theme Pro) is a dark color theme designed around one principle: **reduce eye strain without sacrificing readability**.
 
 - No pure black (`#000000`)
 - No pure white (`#ffffff`)
@@ -75,7 +78,7 @@ Complete coverage of editor, sidebar, activity bar, status bar, tabs, terminal, 
 
 1. Open VS Code
 2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (macOS)
-3. Search for **"Mishu Theme"**
+3. Search for **"WorldNote Theme Pro"**
 4. Click **Install**
 5. Press `Ctrl+K Ctrl+T` and select a Mishu variant
 
@@ -158,7 +161,7 @@ If you were using the old variant names, they auto-migrate:
 ## Contributing
 
 ```bash
-git clone https://github.com/codewithmishu/mishu-theme.git
+git clone https://github.com/worldnote-org/Mishu-Theme.git
 cd mishu-theme
 code .
 # Press F5 to launch Extension Development Host
@@ -172,4 +175,4 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
-**Maintained by [CodeWithMishu](https://github.com/codewithmishu)**
+**Maintained by [WorldNote](https://worldnote.in)**
