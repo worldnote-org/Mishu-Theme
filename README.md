@@ -1,6 +1,6 @@
 # WorldNote Theme Pro
 
-> **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The replacement extension ID is `worldnote.worldnote-theme` (release pending). Until it is published, use the [existing VS Code Marketplace listing](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). After the replacement is available, install it and disable or uninstall the legacy extension to avoid duplicate commands. Your existing settings keys are retained; extension-specific stored state may require migration.
+> **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The WorldNote edition uses the extension ID `worldnote.worldnote-theme`, replacing [`codewithmishu.mishu-theme-pro`](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). When installing the WorldNote edition, disable or uninstall the legacy extension to avoid duplicate commands. Existing settings keys are retained; extension-specific stored state may require migration.
 
 
 A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
