@@ -1,4 +1,4 @@
-# WorldNote Theme Pro
+# WorldNote Theme
 
 > **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The WorldNote edition uses the extension ID `worldnote.worldnote-theme`, replacing [`codewithmishu.mishu-theme-pro`](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). When installing the WorldNote edition, disable or uninstall the legacy extension to avoid duplicate commands. Existing settings keys are retained; extension-specific stored state may require migration.
 
@@ -13,7 +13,7 @@ A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), 
 
 ## What This Theme Is
 
-WorldNote Theme Pro (formerly Mishu Theme Pro) is a dark color theme designed around one principle: **reduce eye strain without sacrificing readability**.
+WorldNote Theme (formerly Mishu Theme Pro) is a dark color theme designed around one principle: **reduce eye strain without sacrificing readability**.
 
 - No pure black (`#000000`)
 - No pure white (`#ffffff`)
@@ -78,7 +78,7 @@ Complete coverage of editor, sidebar, activity bar, status bar, tabs, terminal, 
 
 1. Open VS Code
 2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (macOS)
-3. Search for **"WorldNote Theme Pro"**
+3. Search for **"WorldNote Theme"**
 4. Click **Install**
 5. Press `Ctrl+K Ctrl+T` and select a Mishu variant
 
