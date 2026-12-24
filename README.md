@@ -5,7 +5,7 @@
 
 A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.2-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![VS Code](https://img.shields.io/badge/VS%20Code-1.93%2B-blue)
 
