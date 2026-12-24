@@ -161,8 +161,8 @@ If you were using the old variant names, they auto-migrate:
 ## Contributing
 
 ```bash
-git clone https://github.com/worldnote-org/Mishu-Theme.git
-cd mishu-theme
+git clone https://github.com/worldnote-org/worldnote-theme.git
+cd worldnote-theme
 code .
 # Press F5 to launch Extension Development Host
 ```

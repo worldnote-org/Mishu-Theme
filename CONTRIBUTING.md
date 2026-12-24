@@ -23,8 +23,8 @@ Before contributing, please understand our core principles:
 
 ```bash
 # Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/mishu-theme.git
-cd mishu-theme
+git clone https://github.com/YOUR_USERNAME/worldnote-theme.git
+cd worldnote-theme
 
 # Install dependencies
 npm install
