@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.4
+
+- Improve Marketplace description, relevant search keywords, installation guidance and product documentation.
+- Clarify behavior and limitations; no changes to runtime functionality or extension IDs.
+
 ## [2.0.3] - 2026-12-24
 
 - Rebranded all ten color theme labels, three file-icon labels, command palette entries, settings section, quick pickers, notifications, and theme information panel to WorldNote.

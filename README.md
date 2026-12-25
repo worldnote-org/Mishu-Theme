@@ -1,11 +1,19 @@
 # WorldNote Theme
 
+A customizable VS Code theme collection with nine dark palettes, one light palette, three file icon styles and adjustable accent colors.
+
+[Install from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=worldnote.worldnote-theme) · [Report an issue](https://github.com/worldnote-org/worldnote-theme/issues) · [WorldNote](https://worldnote.in)
+
+```bash
+code --install-extension worldnote.worldnote-theme
+```
+
 > **WorldNote migration:** This project is maintained by [WorldNote](https://worldnote.in). The WorldNote edition uses the extension ID `worldnote.worldnote-theme`, replacing [`codewithmishu.mishu-theme-pro`](https://marketplace.visualstudio.com/items?itemName=codewithmishu.mishu-theme-pro). When installing the WorldNote edition, disable or uninstall the legacy extension to avoid duplicate commands. Existing theme IDs, icon IDs, settings keys, and command IDs are retained for compatibility; their visible labels are now WorldNote-branded. Extension-specific stored state may require migration.
 
 
-A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), each with unique syntax colors. Built for developers who code 8+ hours a day.
+Designed for a quieter, readable editor, with distinct syntax palettes and configurable interface accents.
 
-![Version](https://img.shields.io/badge/version-2.0.3-blue)
+![Version](https://img.shields.io/badge/version-2.0.4-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![VS Code](https://img.shields.io/badge/VS%20Code-1.93%2B-blue)
 
@@ -13,7 +21,7 @@ A calm, low-contrast dark theme for Visual Studio Code. 9 variants (+ 1 light), 
 
 ## What This Theme Is
 
-WorldNote Theme (formerly Mishu Theme Pro) is a dark color theme designed around one principle: **reduce eye strain without sacrificing readability**.
+WorldNote Theme (formerly Mishu Theme Pro) is a color theme collection designed around one principle: **prioritize readable, low-contrast palettes without oversaturated colors**.
 
 - No pure black (`#000000`)
 - No pure white (`#ffffff`)
@@ -176,3 +184,9 @@ MIT License. See [LICENSE](LICENSE) for details.
 ---
 
 **Maintained by [WorldNote](https://worldnote.in)**
+
+## More WorldNote developer tools
+
+- [WorldNote Commit](https://marketplace.visualstudio.com/items?itemName=worldnote.worldnote-commit)
+- [WorldNote Tunnel](https://marketplace.visualstudio.com/items?itemName=worldnote.worldnote-tunnel)
+- [WorldNote Launch](https://marketplace.visualstudio.com/items?itemName=worldnote.worldnote-launch)
